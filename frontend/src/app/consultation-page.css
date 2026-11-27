@@ -1,0 +1,289 @@
+.page-heading,
+.list-heading,
+.card-heading {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.page-heading {
+  margin-bottom: 30px;
+}
+
+.eyebrow {
+  color: #16836d;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 1.4px;
+  margin: 0 0 10px;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  color: #173c38;
+  font-size: 32px;
+  letter-spacing: -1px;
+  margin-bottom: 7px;
+}
+
+h2 {
+  color: #1c3734;
+  font-size: 17px;
+  margin-bottom: 5px;
+}
+
+.subtitle,
+.list-heading p,
+.card-heading p {
+  color: #829098;
+  font-size: 13px;
+  margin-bottom: 0;
+}
+
+.step-badge,
+.history-count {
+  background: #eaf5f1;
+  border-radius: 20px;
+  color: #217967;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 8px 12px;
+  white-space: nowrap;
+}
+
+.consultation-layout {
+  align-items: start;
+  display: grid;
+  gap: 22px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #e9edef;
+  border-radius: 14px;
+  box-shadow: 0 8px 26px rgb(34 61 67 / 4%);
+  padding: 24px;
+}
+
+.card-heading {
+  justify-content: flex-start;
+  gap: 13px;
+  margin-bottom: 22px;
+}
+
+.step-number {
+  align-items: center;
+  background: #e6f4ef;
+  border-radius: 10px;
+  color: #16836d;
+  display: flex;
+  font-size: 12px;
+  font-weight: 750;
+  height: 38px;
+  justify-content: center;
+  width: 38px;
+}
+
+label {
+  color: #42544f;
+  display: block;
+  font-size: 12px;
+  font-weight: 650;
+  margin: 15px 0 7px;
+}
+
+input,
+select,
+textarea {
+  background: #fff;
+  border: 1px solid #dfe6e7;
+  border-radius: 8px;
+  color: #243b3a;
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+  padding: 11px 12px;
+  width: 100%;
+}
+
+input,
+select {
+  height: 42px;
+  padding-bottom: 0;
+  padding-top: 0;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #51a694;
+  box-shadow: 0 0 0 3px rgb(81 166 148 / 12%);
+}
+
+.field-row {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr 1fr;
+}
+
+.field-hint {
+  color: #99a4a5;
+  font-size: 11px;
+  margin: 6px 0 2px;
+}
+
+.primary-button {
+  background: #1c806d;
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  padding: 12px 15px;
+}
+
+.primary-button:hover {
+  background: #166c5c;
+}
+
+.full-width {
+  margin-top: 21px;
+  width: 100%;
+}
+
+.full-width span {
+  float: right;
+  font-size: 17px;
+  line-height: 16px;
+}
+
+.list-heading {
+  margin-bottom: 17px;
+}
+
+.history-label {
+  margin-top: 0;
+}
+
+.empty-state {
+  color: #84918f;
+  font-size: 13px;
+  padding: 34px 10px;
+  text-align: center;
+}
+
+.history-list {
+  margin-top: 18px;
+}
+
+.visit {
+  border: 1px solid #edf0f0;
+  border-radius: 10px;
+  margin-top: 12px;
+  padding: 15px;
+}
+
+.visit-topline {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.visit-date {
+  color: #304541;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.status {
+  background: #eaf5f1;
+  border-radius: 20px;
+  color: #217967;
+  font-size: 9px;
+  font-weight: 750;
+  padding: 6px 9px;
+}
+
+.doctor {
+  color: #829098;
+  font-size: 11px;
+  margin: 7px 0 14px;
+}
+
+.vitals {
+  display: flex;
+  gap: 28px;
+}
+
+.vitals span {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.vitals small {
+  color: #9aa4a5;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+
+.vitals strong {
+  color: #286d60;
+  font-size: 13px;
+}
+
+.notes {
+  border-top: 1px solid #f0f2f2;
+  color: #586966;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 13px 0 0;
+  padding-top: 11px;
+}
+
+.notice {
+  border-radius: 8px;
+  font-size: 13px;
+  margin: -12px 0 20px;
+  padding: 11px 14px;
+}
+
+.success {
+  background: #eaf6f0;
+  color: #1e765f;
+}
+
+.error {
+  background: #fff0ed;
+  color: #b44d3b;
+}
+
+.notice[hidden] {
+  display: none;
+}
+
+@media (max-width: 850px) {
+  .consultation-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+}

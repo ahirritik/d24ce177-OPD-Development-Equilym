@@ -1,0 +1,73 @@
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">DAILY SCHEDULE</p>
+    <h1>Appointments</h1>
+    <p class="subtitle">Book a visit and keep today's clinic moving.</p>
+  </div>
+  <span class="date-pill">{{ appointments.length }} scheduled</span>
+</section>
+
+<p class="notice success" role="status" [hidden]="!successMessage">{{ successMessage }}</p>
+<p class="notice error" role="alert" [hidden]="!errorMessage">{{ errorMessage }}</p>
+
+<section class="card booking-card">
+  <div class="card-heading">
+    <div class="step-number">02</div>
+    <div><h2>Book an appointment</h2><p>Choose a patient, appointment time and doctor.</p></div>
+  </div>
+  <form [formGroup]="form" (ngSubmit)="book()" class="booking-form">
+    <div class="patient-field">
+      <label for="patient">Patient</label>
+      <select id="patient" formControlName="patientId">
+        <option [ngValue]="0">Select a patient</option>
+        @for (patient of patients; track patient.id) {
+          <option [ngValue]="patient.id">{{ patient.name }} · {{ patient.phoneNumber }}</option>
+        }
+      </select>
+    </div>
+    <div>
+      <label for="appointmentDateTime">Date and time</label>
+      <input id="appointmentDateTime" type="datetime-local" formControlName="appointmentDateTime" />
+    </div>
+    <div>
+      <label for="doctor">Doctor name</label>
+      <input id="doctor" formControlName="doctorName" />
+    </div>
+    <button class="primary-button" type="submit">Book appointment <span aria-hidden="true">→</span></button>
+  </form>
+</section>
+
+<section class="card schedule-card">
+  <div class="list-heading">
+    <div><h2>Appointments for {{ scheduleDate === localToday ? 'today' : scheduleDate }}</h2><p>Start a consultation when the patient is ready.</p></div>
+    <label class="date-filter" for="scheduleDate">Date
+      <input id="scheduleDate" type="date" [value]="scheduleDate" (change)="changeScheduleDate($event)" />
+    </label>
+    <span class="date-pill">{{ appointments.length }} visits</span>
+  </div>
+
+  @if (appointments.length === 0) {
+    <p class="empty-state">No appointments scheduled for this date.</p>
+  } @else {
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>TIME</th><th>PATIENT</th><th>DOCTOR</th><th>STATUS</th><th></th></tr></thead>
+        <tbody>
+          @for (appointment of appointments; track appointment.id) {
+            <tr>
+              <td>{{ appointment.appointmentDateTime | date: 'shortTime' }}</td>
+              <td><strong>{{ appointment.patientName }}</strong></td>
+              <td>{{ appointment.doctorName }}</td>
+              <td><span class="status" [class.completed]="appointment.status === 'COMPLETED'">{{ appointment.status }}</span></td>
+              <td>
+                @if (appointment.status === 'BOOKED') {
+                  <button class="text-button" type="button" (click)="startConsultation(appointment)">Start consultation <span aria-hidden="true">→</span></button>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

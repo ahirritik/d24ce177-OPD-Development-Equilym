@@ -1,0 +1,88 @@
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">CLINICAL NOTES</p>
+    <h1>Consultation</h1>
+    <p class="subtitle">Capture key vitals and save a concise visit summary.</p>
+  </div>
+  <span class="step-badge">03 · VISIT SUMMARY</span>
+</section>
+
+<p class="notice success" role="status" [hidden]="!successMessage">{{ successMessage }}</p>
+<p class="notice error" role="alert" [hidden]="!errorMessage">{{ errorMessage }}</p>
+
+<div class="consultation-layout">
+  <section class="card form-card">
+    <div class="card-heading">
+      <div class="step-number">03</div>
+      <div><h2>Complete consultation</h2><p>Select an open appointment and record the visit.</p></div>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="complete()">
+      <label for="appointment">Booked appointment</label>
+      <select id="appointment" formControlName="appointmentId" (change)="selectAppointment()">
+        <option [ngValue]="0">Select a booked appointment</option>
+        @for (appointment of appointments; track appointment.id) {
+          @if (appointment.status === 'BOOKED') {
+            <option [ngValue]="appointment.id">{{ appointment.patientName }} · {{ appointment.appointmentDateTime | date: 'shortTime' }} · {{ appointment.doctorName }}</option>
+          }
+        }
+      </select>
+      <p class="field-hint">Only booked appointments can be completed.</p>
+
+      <div class="field-row">
+        <div>
+          <label for="bloodPressure">Blood pressure</label>
+          <input id="bloodPressure" formControlName="bloodPressure" />
+        </div>
+        <div>
+          <label for="temperature">Temperature (°C)</label>
+          <input id="temperature" type="number" step="0.1" min="0.1" formControlName="temperature" />
+        </div>
+      </div>
+
+      <label for="notes">Consultation notes</label>
+      <textarea id="notes" rows="4" maxlength="1000" formControlName="notes" placeholder="Brief symptoms, assessment or advice..."></textarea>
+      <p class="field-hint">Keep notes short (up to 1,000 characters).</p>
+
+      <button class="primary-button full-width" type="submit">Save &amp; complete visit <span aria-hidden="true">→</span></button>
+    </form>
+  </section>
+
+  <section class="card history-card">
+    <div class="list-heading">
+      <div><h2>Completed consultations</h2><p>Visit history for the selected patient.</p></div>
+      <span class="history-count">{{ consultations.length }}</span>
+    </div>
+
+    <label class="history-label" for="history-patient">Patient history</label>
+    <select id="history-patient" [value]="selectedPatientId" (change)="updateSelectedPatient($event)">
+      <option [value]="0">Select a patient</option>
+      @for (patient of patients; track patient.id) {
+        <option [value]="patient.id">{{ patient.name }}</option>
+      }
+    </select>
+
+    @if (!selectedPatientId) {
+      <p class="empty-state">Choose a patient to view their completed visits.</p>
+    } @else if (consultations.length === 0) {
+      <p class="empty-state">No completed consultations for this patient yet.</p>
+    } @else {
+      <div class="history-list">
+        @for (consultation of consultations; track consultation.id) {
+          <article class="visit">
+            <div class="visit-topline">
+              <span class="visit-date">{{ consultation.appointmentDateTime | date: 'mediumDate' }}</span>
+              <span class="status">COMPLETED</span>
+            </div>
+            <p class="doctor">{{ consultation.doctorName }} · {{ consultation.appointmentDateTime | date: 'shortTime' }}</p>
+            <div class="vitals">
+              <span><small>BLOOD PRESSURE</small><strong>{{ consultation.bloodPressure }}</strong></span>
+              <span><small>TEMPERATURE</small><strong>{{ consultation.temperature }} °C</strong></span>
+            </div>
+            <p class="notes">{{ consultation.notes }}</p>
+          </article>
+        }
+      </div>
+    }
+  </section>
+</div>

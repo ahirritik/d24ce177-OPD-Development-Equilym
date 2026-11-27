@@ -1,0 +1,85 @@
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">PATIENT MANAGEMENT</p>
+    <h1>Patients</h1>
+    <p class="subtitle">Register patients and find their records.</p>
+  </div>
+  <span class="count">{{ patients.length }} shown</span>
+</section>
+
+<p class="notice success" role="status" [hidden]="!successMessage">{{ successMessage }}</p>
+<p class="notice error" role="alert" [hidden]="!errorMessage">{{ errorMessage }}</p>
+
+<div class="content-grid">
+  <section class="card form-card">
+    <div class="card-heading">
+      <div class="step-number">01</div>
+      <div><h2>Register a patient</h2><p>Enter the patient's basic details.</p></div>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="register()">
+      <label for="name">Full name</label>
+      <input id="name" formControlName="name" autocomplete="name" />
+
+      <div class="field-row">
+        <div>
+          <label for="gender">Gender</label>
+          <select id="gender" formControlName="gender">
+            <option value="" disabled>Select gender</option>
+            <option value="Female">Female</option>
+            <option value="Male">Male</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="age">Age</label>
+          <input id="age" type="number" min="0" formControlName="age" />
+        </div>
+      </div>
+
+      <label for="phone">Phone number</label>
+      <input id="phone" formControlName="phoneNumber" autocomplete="tel" />
+
+      <button class="primary-button full-width" type="submit">Register patient <span aria-hidden="true">→</span></button>
+    </form>
+  </section>
+
+  <section class="card list-card">
+    <div class="list-heading">
+      <div><h2>Patient directory</h2><p>Search by name or phone number.</p></div>
+      <span class="count">{{ patients.length }}</span>
+    </div>
+
+    <form class="search-bar" (submit)="$event.preventDefault(); search()">
+      <span aria-hidden="true">⌕</span>
+      <input
+        aria-label="Search patients"
+        placeholder="Search patients..."
+        [value]="searchTerm"
+        (input)="updateSearch($event)"
+      />
+      <button type="submit">Search</button>
+    </form>
+
+    @if (loading && patients.length === 0) {
+      <p class="empty-state">Loading patients...</p>
+    } @else if (patients.length === 0) {
+      <p class="empty-state">No patients found. Register a patient or try another search.</p>
+    } @else {
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>PATIENT</th><th>AGE / GENDER</th><th>PHONE</th></tr></thead>
+          <tbody>
+            @for (patient of patients; track patient.id) {
+              <tr>
+                <td><span class="avatar">{{ patient.name.charAt(0).toUpperCase() }}</span><strong>{{ patient.name }}</strong></td>
+                <td>{{ patient.age }} · {{ patient.gender }}</td>
+                <td>{{ patient.phoneNumber }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+</div>
